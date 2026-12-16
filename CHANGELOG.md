@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.1.0...v4.1.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* remove Docker dependency from PR size labeling ([#114](https://github.com/JerrettDavis/ClaudeUsageDashboard/issues/114)) ([2424ec9](https://github.com/JerrettDavis/ClaudeUsageDashboard/commit/2424ec96d18ef632041a3ddaea3ad717b4b951d3))
+
 ## [4.1.0](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.0.1...v4.1.0) (2026-07-14)
 
 ### Features
