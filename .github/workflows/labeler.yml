@@ -19,17 +19,20 @@ jobs:
           sync-labels: true
 
       - name: Apply size labels
-        uses: codelytv/pr-size-labeler@v1
+        uses: actions/github-script@v8
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          xs_label: "size: xs"
-          xs_max_size: 10
-          s_label: "size: s"
-          s_max_size: 100
-          m_label: "size: m"
-          m_max_size: 500
-          l_label: "size: l"
-          l_max_size: 1000
-          xl_label: "size: xl"
-          fail_if_xl: false
-          message_if_xl: ""
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+            const changes = pr.additions + pr.deletions;
+            const label = changes < 10 ? 'size: xs'
+              : changes < 100 ? 'size: s'
+              : changes < 500 ? 'size: m'
+              : changes < 1000 ? 'size: l' : 'size: xl';
+            const sizeLabels = ['size: xs', 'size: s', 'size: m', 'size: l', 'size: xl'];
+            const existing = pr.labels.map(item => item.name);
+            await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [label] });
+            for (const name of existing.filter(name => sizeLabels.includes(name) && name !== label)) {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number, name });
+            }
