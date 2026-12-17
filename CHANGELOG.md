@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.3](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.1.2...v4.1.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* extract portable Windows Node runtime without unzip ([#119](https://github.com/JerrettDavis/ClaudeUsageDashboard/issues/119)) ([73499f1](https://github.com/JerrettDavis/ClaudeUsageDashboard/commit/73499f165e55a5891fd2b76c6a83fa907878215b))
+
 ## [4.1.2](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.1.1...v4.1.2) (2026-12-17)
 
 
