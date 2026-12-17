@@ -1,0 +1,2 @@
+.gitattributes text eol=lf
+.github/scripts/download-portable-node.sh text eol=lf

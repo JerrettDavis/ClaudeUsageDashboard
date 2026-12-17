@@ -43,6 +43,18 @@ jobs:
           bash .github/scripts/download-portable-node.sh "$NODE_VERSION" win-x64
           test "$(./portable-node/node.exe --version)" = "v$NODE_VERSION"
 
+  portable-linux:
+    name: Linux portable Node.js
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Verify portable Node.js download
+        run: |
+          bash .github/scripts/download-portable-node.sh "$NODE_VERSION" linux-x64
+          test "$(./portable-node/node --version)" = "v$NODE_VERSION"
+
   docker:
     name: Docker build
     runs-on: ubuntu-latest
@@ -228,7 +240,7 @@ jobs:
   ci-success:
     name: CI Success
     runs-on: ubuntu-latest
-    needs: [lint, typecheck, test, e2e, build, pages, native-windows, docker]
+    needs: [lint, typecheck, test, e2e, build, pages, native-windows, portable-linux, docker]
     if: always()
     steps:
       - name: Check all jobs passed
@@ -240,6 +252,7 @@ jobs:
              [[ "${{ needs.build.result }}" != "success" ]] || \
              [[ "${{ needs.pages.result }}" != "success" ]] || \
              [[ "${{ needs.native-windows.result }}" != "success" ]] || \
+             [[ "${{ needs.portable-linux.result }}" != "success" ]] || \
              [[ "${{ needs.docker.result }}" != "success" ]]; then
             echo "One or more jobs failed"
             exit 1
