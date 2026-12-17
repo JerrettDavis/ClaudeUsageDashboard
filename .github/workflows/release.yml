@@ -106,19 +106,7 @@ jobs:
 
       - name: Download portable Node.js
         shell: bash
-        run: |
-          NODE_VERSION="v${RELEASE_NODE_VERSION}"
-          mkdir -p portable-node
-
-          if [[ "${{ matrix.node_arch }}" == "win-x64" ]]; then
-            curl -L "https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-win-x64.zip" -o node.zip
-            unzip node.zip
-            cp node-${NODE_VERSION}-win-x64/node.exe portable-node/
-          else
-            curl -L "https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-${{ matrix.node_arch }}.tar.gz" -o node.tar.gz
-            tar -xzf node.tar.gz
-            cp node-${NODE_VERSION}-${{ matrix.node_arch }}/bin/node portable-node/
-          fi
+        run: bash .github/scripts/download-portable-node.sh "$RELEASE_NODE_VERSION" "${{ matrix.node_arch }}"
 
       - name: Build Next.js standalone
         run: npm run build
