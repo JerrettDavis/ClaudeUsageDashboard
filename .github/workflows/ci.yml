@@ -37,6 +37,12 @@ jobs:
       - name: Verify SQLite
         run: node -e "const Database = require('better-sqlite3'); if (new Database(':memory:').prepare('SELECT 1 AS n').get().n !== 1) process.exit(1)"
 
+      - name: Verify portable Node.js download
+        shell: bash
+        run: |
+          bash .github/scripts/download-portable-node.sh "$NODE_VERSION" win-x64
+          test "$(./portable-node/node.exe --version)" = "v$NODE_VERSION"
+
   docker:
     name: Docker build
     runs-on: ubuntu-latest
