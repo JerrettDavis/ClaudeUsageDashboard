@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.4](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.1.3...v4.1.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* preserve portable node script line endings ([#121](https://github.com/JerrettDavis/ClaudeUsageDashboard/issues/121)) ([5e34062](https://github.com/JerrettDavis/ClaudeUsageDashboard/commit/5e340626240014d724e1a0ac6c89abf41f04ad35))
+
 ## [4.1.3](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.1.2...v4.1.3) (2026-12-17)
 
 
