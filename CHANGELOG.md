@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.2](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.1.1...v4.1.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* build native SQLite dependencies in releases ([#117](https://github.com/JerrettDavis/ClaudeUsageDashboard/issues/117)) ([bdb966b](https://github.com/JerrettDavis/ClaudeUsageDashboard/commit/bdb966b6ace9d0556c70b08efe1d7d5a4448c608))
+
 ## [4.1.1](https://github.com/JerrettDavis/ClaudeUsageDashboard/compare/v4.1.0...v4.1.1) (2026-12-16)
 
 
